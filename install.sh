@@ -135,6 +135,15 @@ else
 fi
 
 
+echo "Installing GitHub CLI extensions"
+# Extensions are fetched through the GitHub API, so gh must be signed in first.
+if ! gh auth status >/dev/null 2>&1; then
+	gh auth login
+fi
+# gh stack: stacked pull requests (https://github.com/github/gh-stack). --force upgrades it on a rerun.
+gh extension install --force github/gh-stack
+
+
 echo "Installing Oh-My-ZSH"
 export RUNZSH=no
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
